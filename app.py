@@ -1,3 +1,4 @@
+from PIL.SpiderImagePlugin import filename
 from flask import Flask, request, redirect, render_template
 from models import db, URL
 from urllib.parse import urlparse
@@ -6,7 +7,7 @@ import string
 import random
 import qrcode
 import os
-
+os.makedirs("static/qr_codes", exist_ok=True)
 from sqlalchemy import func
 
 app = Flask(__name__)
@@ -39,18 +40,18 @@ def generate_short_url(length=6):
 # ----------------------------
 
 def generate_qr(short_url, filename):
+    try:
+        qr = qrcode.make(short_url)
 
-    qr = qrcode.make(short_url)
+        qr_path = os.path.join("static", "qr_codes", filename)
 
-    qr_path = os.path.join(
-        'static',
-        'qr_codes',
-        filename
-    )
+        qr.save(qr_path)
 
-    qr.save(qr_path)
+        return qr_path
 
-    return qr_path
+    except Exception as e:
+        print("QR ERROR:", e)
+        return None
 
 
 # ----------------------------
@@ -99,12 +100,12 @@ def home():
 
             filename = f"{code}.png"
 
-            generate_qr(
-                short_url,
-                filename
-            )
+            qr_path = generate_qr(short_url, filename)
 
-            qr_image = f"qr_codes/{filename}"
+            if qr_path:
+                qr_image = f"qr_codes/{filename}"
+            else:
+                qr_image = None
 
     # Analytics (always run)
     recent_urls = URL.query.order_by(
