@@ -44,24 +44,34 @@ A full-featured URL Shortener web application built with **Flask**, **SQLite**, 
 
 ## 📁 Project Structure
 
-\```text
 CodeAlpha_URLShortener/
+│
 ├── app.py
 ├── models.py
 ├── requirements.txt
 ├── README.md
+├── .gitignore
+│
 ├── templates/
+│   │
 │   ├── index.html
 │   ├── history.html
-│   └── 404.html
+│
 ├── static/
+│   │
 │   ├── style.css
+│   │
 │   └── qr_codes/
-└── screenshots/
-    ├── home.jpg
-    ├── view_history.jpg
-    └── qr.jpg
-\```
+│       └── (generated QR images)
+│
+├── screenshots/
+│   │
+│   ├── home.jpg
+│   ├── view_history.jpg
+│   ├── qr.jpg
+│
+└── instance/
+    └── urls.db
 
 ---
 
