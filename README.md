@@ -2,11 +2,13 @@
 
 A full-featured URL Shortener web application built with **Flask**, **SQLite**, **SQLAlchemy**, **Bootstrap**, and **QR Code generation**.
 
-![Python](https://img.shields.io/badge/Python-3.x-blue)
-![Flask](https://img.shields.io/badge/Flask-Framework-black)
-![SQLite](https://img.shields.io/badge/Database-SQLite-lightgrey)
-![Bootstrap](https://img.shields.io/badge/UI-Bootstrap%205-purple)
-![License](https://img.shields.io/badge/License-MIT-green)
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
+![Flask](https://img.shields.io/badge/Flask-Framework-black?logo=flask)
+![SQLite](https://img.shields.io/badge/SQLite-Database-blue?logo=sqlite)
+![HTML5](https://img.shields.io/badge/HTML5-Markup-orange?logo=html5)
+![CSS3](https://img.shields.io/badge/CSS3-Styling-blue?logo=css3)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow?logo=javascript)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-purple?logo=bootstrap)
 
 ---
 
