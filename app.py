@@ -1,4 +1,3 @@
-from PIL.SpiderImagePlugin import filename
 from flask import Flask, request, redirect, render_template
 from models import db, URL
 from urllib.parse import urlparse
@@ -8,6 +7,7 @@ import random
 import qrcode
 import os
 os.makedirs("static/qr_codes", exist_ok=True)
+
 from sqlalchemy import func
 
 app = Flask(__name__)
