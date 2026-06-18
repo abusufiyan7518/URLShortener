@@ -3,3 +3,4 @@ Flask-SQLAlchemy
 SQLAlchemy
 qrcode
 Pillow
+gunicorn
