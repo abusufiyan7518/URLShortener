@@ -1,11 +1,20 @@
+# Python
 __pycache__/
-
 *.pyc
 
+# Database
 urls.db
 
+# Virtual Environment
 venv/
-
 .env
 
-static/qr_codes/*.png
+# Generated QR Codes
+static/qr_codes/
+
+# Refact AI
+.refact/
+
+# OS Files
+.DS_Store
+Thumbs.db
