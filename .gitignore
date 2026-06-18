@@ -1,0 +1,11 @@
+__pycache__/
+
+*.pyc
+
+urls.db
+
+venv/
+
+.env
+
+static/qr_codes/*.png

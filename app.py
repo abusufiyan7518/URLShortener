@@ -7,6 +7,8 @@ import random
 import qrcode
 import os
 
+from sqlalchemy import func
+
 app = Flask(__name__)
 
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///urls.db'
@@ -104,13 +106,32 @@ def home():
 
             qr_image = f"qr_codes/{filename}"
 
+    # Analytics (always run)
+    recent_urls = URL.query.order_by(
+        URL.id.desc()
+    ).limit(3).all()
+
+    total_urls = URL.query.count()
+
+    total_clicks = db.session.query(
+        func.sum(URL.clicks)
+    ).scalar() or 0
+
+    most_popular = URL.query.order_by(
+        URL.clicks.desc()
+    ).first()
+
     return render_template(
         'index.html',
         short_url=short_url,
         qr_image=qr_image,
-        error=error
-    )
-
+        error=error,
+        total_urls=total_urls,
+        total_clicks=total_clicks,
+        most_popular=most_popular,
+        recent_urls=recent_urls
+        
+)
 
 # ----------------------------
 # Redirect Route
@@ -161,6 +182,15 @@ def history():
 def delete_url(id):
 
     url = URL.query.get_or_404(id)
+
+    qr_file = os.path.join(
+        'static',
+        'qr_codes',
+        f'{url.short_code}.png'
+    )
+
+    if os.path.exists(qr_file):
+        os.remove(qr_file)
 
     db.session.delete(url)
 

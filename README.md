@@ -1,56 +1,143 @@
-# URLShortener
+# URL Shortener
 
-A Flask-based URL Shortener developed as part of the CodeAlpha Backend Development Internship.
+A URL Shortener Web Application built using Flask, SQLite, SQLAlchemy, Bootstrap, and QR Code Generation.
 
 ## Features
 
-* Generate short URLs from long URLs
-* Automatic redirection
-* SQLite database integration
-* URL history page
-* Click analytics tracking
-* Responsive Bootstrap UI
-* Copy-to-clipboard functionality
+✅ Shorten Long URLs
+
+✅ Redirect Short URLs to Original URLs
+
+✅ URL Validation
+
+✅ Click Analytics
+
+✅ QR Code Generation
+
+✅ URL History
+
+✅ Delete URLs
+
+✅ Dashboard Analytics
+
+- Total URLs
+- Total Clicks
+- Most Popular URL
+
+✅ Recent URLs Section
+
+✅ Responsive Bootstrap UI
+
+---
 
 ## Tech Stack
 
-* Python
-* Flask
-* SQLAlchemy
-* SQLite
-* Bootstrap 5
+- Python
+- Flask
+- SQLite
+- SQLAlchemy
+- Bootstrap 5
+- QRCode
+- HTML
+- CSS
 
-## Installation
-
-```bash
-git clone <repository-url>
-
-cd CodeAlpha_URLShortener
-
-pip install -r requirements.txt
-
-python app.py
-```
+---
 
 ## Project Structure
 
+```text
 CodeAlpha_URLShortener/
 
-* app.py
-* models.py
-* templates/
-* static/
-* screenshots/
-* README.md
+app.py
+models.py
+requirements.txt
+README.md
 
-## Future Enhancements
+templates/
+│
+├── index.html
+├── history.html
+└── 404.html
 
-* User Authentication
-* QR Code Generation
-* Custom Short URLs
-* Analytics Dashboard
+static/
+│
+├── style.css
+│
+└── qr_codes/
+
+screenshots/
+│
+├── home.jpg
+├── view_history.jpg
+└── qr.jpg
+```
+
+---
+
+## Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/CodeAlpha_URLShortener.git
+```
+
+### Move Into Project
+
+```bash
+cd CodeAlpha_URLShortener
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run Application
+
+```bash
+python app.py
+```
+
+---
+
+## Screenshots
+
+### Home Page
+
+![Home Page](screenshots/home.jpg)
+
+### QR Generation
+
+![QR Code](screenshots/qr.jpg)
+
+### History Page
+
+![History](screenshots/view_history.jpg)
+---
+
+## Future Improvements
+
+- User Authentication
+- Custom Short URLs
+- Export History to CSV
+- Dark Mode
+- Public Deployment
+
+---
+
+## Internship Task
+
+CodeAlpha Backend Development Internship
+
+Task 1: URL Shortener
+
+---
 
 ## Author
 
 Abusufiyan
-CodeAlpha Backend Development Internship
+
+GitHub:
+https://github.com/abusufiyan7518
